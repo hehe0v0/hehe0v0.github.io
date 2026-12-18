@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Kelly Yip — AI Product Manager. LLM behaviour design, guardrails and evaluation. Designer of 34 AI tools for teachers and students." />
+<meta name="description" content="Kelly Yip — AI Product Manager. LLM behaviour design, guardrails and evaluation. Designer of 34 AI tools for teachers and students; leads a hybrid AI/human question-bank pipeline producing 3,000+ curriculum-tagged items." />
 <link rel="icon" href="data:," />
 <title>Kelly Yip — AI Product Portfolio</title>
 <style>
@@ -132,6 +132,22 @@
   .tested{font-size:.95rem;color:var(--muted);margin:0}
   .tested strong{color:var(--ink)}
 
+  /* question bank */
+  .stat-wide{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px}
+  .qb-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 16px;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:22px 0;margin:0 0 26px}
+  .qb-stats .stat b{font-size:1.7rem}
+  .outcome{display:flex;gap:26px;align-items:center;background:var(--accent-soft);
+    border-radius:14px;padding:24px 28px;margin:0 0 26px}
+  .outcome .big{font-family:var(--serif);font-size:clamp(2rem,4.5vw,2.9rem);
+    line-height:1;color:var(--accent-ink);white-space:nowrap}
+  .outcome p{margin:0;color:var(--ink);max-width:44em}
+  .outcome p span{color:var(--muted)}
+  .qb-flow{margin-bottom:28px}
+  .qb-label{font-family:var(--mono);font-size:.78rem;letter-spacing:.05em;
+    color:var(--accent-ink);margin:28px 0 12px;font-weight:600}
+
   /* background */
   .bg-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:start}
   .timeline{list-style:none;margin:0;padding:0}
@@ -172,8 +188,11 @@
     .cap-grid{grid-template-columns:1fr}
     .nav-name{display:none}
     .nav-in{justify-content:center}
-    .nav-links{justify-content:center;width:100%;gap:0;flex-wrap:nowrap}
-    .nav-links a{padding:9px 5px;font-size:.8rem;white-space:nowrap}
+    .nav-links{justify-content:center;width:100%;gap:0;flex-wrap:wrap}
+    .nav-links a{padding:8px 7px;font-size:.82rem;white-space:nowrap}
+    section{scroll-margin-top:108px}
+    .qb-stats{grid-template-columns:1fr 1fr}
+    .outcome{flex-direction:column;align-items:flex-start;gap:12px;padding:22px}
     .sec-head{grid-template-columns:1fr;gap:6px}
     .case,.contact{padding:26px 22px}
     .timeline li{grid-template-columns:1fr;gap:4px}
@@ -195,6 +214,7 @@
     <div class="nav-links">
       <a href="#tools">Tools</a>
       <a href="#system">Design system</a>
+      <a href="#question-bank">Question bank</a>
       <a href="#cases">Case studies</a>
       <a href="#background">Background</a>
       <a href="#contact">Contact</a>
@@ -207,7 +227,7 @@
     <div>
       <p class="kicker">YIP Sze Wing (Kelly) · Hong Kong</p>
       <h1>AI Product Manager — LLM behaviour design, <em>guardrails</em> &amp; evaluation.</h1>
-      <p class="lede">Computer Science &amp; Mathematics graduate and <strong>sole designer of 34 AI tools</strong> in 2024 at HKU for iClass — 22 for teachers, 12 for students — delivered as implementable specifications to the engineering team. For each one: system and user prompts with guardrails, trilingual guided form flows, structured JSON+HTML output contracts, Hong Kong grade calibration from Primary 1 to University, and a tested prototype validated against worked examples before handover. A first subset of the AI features — AI marking for handwritten essays and handwritten maths questions — has launched in the iClass platform, with further tools in the rollout pipeline.</p>
+      <p class="lede">Computer Science &amp; Mathematics graduate who designed <strong>34 AI tools end-to-end</strong> in 2024 at HKU for iClass — 22 for teachers, 12 for students. For each one: system and user prompts with guardrails, trilingual guided form flows, structured JSON+HTML output contracts, Hong Kong grade calibration from Primary 1 to University, and a tested prototype validated against worked examples before handover. Alongside that, she leads a <strong>hybrid AI/human question-bank pipeline</strong> that has produced 3,000+ curriculum-tagged items over two school years.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="mailto:wingwing031198@gmail.com">wingwing031198@gmail.com</a>
         <button class="btn btn-ghost" type="button" id="copyEmail">Copy email</button>
@@ -221,6 +241,7 @@
         <div class="stat"><b>22 + 12</b><span>for teachers + for students</span></div>
         <div class="stat"><b>3</b><span>languages per form — English, Traditional &amp; Simplified Chinese</span></div>
         <div class="stat"><b>P1–Uni</b><span>Hong Kong grade calibration, plus CEFR A1–C2</span></div>
+        <div class="stat stat-wide"><b>3,000+</b><span>question-bank items produced by the hybrid AI/human pipeline she leads — Primary 1, 2, 4 and 5 Science, over two school years</span></div>
       </div>
       <p class="fact-foot">Currently <strong>Research Assistant II (AI Product &amp; Digital Content Development)</strong>, HKU Department of Electrical and Computer Engineering.</p>
     </aside>
@@ -342,10 +363,86 @@
   </div>
 </section>
 
-<section id="cases">
+<section id="question-bank">
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-num">03</div>
+      <div>
+        <h2>Question-bank production system</h2>
+        <p>The second pillar: not a prototype, but a production pipeline in use — AI generation where the model is reliable, human design where it is not, and systems around both so output stays consistent at scale.</p>
+      </div>
+    </div>
+
+    <article class="case reveal">
+      <div class="case-head"><h3>Hybrid AI/human pipeline at scale</h3><span class="case-tag">SCIENCE · PRIMARY 1, 2, 4 &amp; 5</span></div>
+      <p class="problem">I lead the question-bank work for the iClass Science series. Over two school years the pipeline has produced <strong>3,000+ curriculum-tagged items</strong> across Primary 1, 2, 4 and 5, and the question bank is used by schools using the iClass Science textbooks. The design problem is quality control at volume: every item has to match the curriculum, sit at the right cognitive level, and arrive in a fixed publishable format — thousands of times over.</p>
+
+      <div class="qb-stats">
+        <div class="stat"><b>3,000+</b><span>curriculum-tagged items produced</span></div>
+        <div class="stat"><b>2</b><span>school years of production</span></div>
+        <div class="stat"><b>P1·2·4·5</b><span>grade levels covered</span></div>
+        <div class="stat"><b>4 + 2</b><span>part-time contributors + illustrators I brief</span></div>
+      </div>
+
+      <div class="outcome">
+        <div class="big">1 &rarr; 12</div>
+        <p><strong>Text-item drafting throughput rose from about one 30-item set per day, written manually, to 12 sets a day — a full grade level.</strong> <span>That is drafting throughput, not end-to-end production: image items, illustration and review remain human-paced, by design.</span></p>
+      </div>
+
+      <div class="flow qb-flow" aria-label="Question-bank pipeline">
+        <div class="flow-step"><span class="n">STEP 1</span><b>Prompt specification</b><span>Composition, tags and constraints set before any generation</span></div>
+        <div class="flow-step"><span class="n">STEP 2</span><b>AI drafts text items</b><span>30 per unit, into a structured spreadsheet</span></div>
+        <div class="flow-step"><span class="n">STEP 3</span><b>Humans design image items</b><span>The work AI output proved unreliable at</span></div>
+        <div class="flow-step"><span class="n">STEP 4</span><b>Review &amp; illustrate</b><span>I revise concepts and brief two illustrators</span></div>
+        <div class="flow-step"><span class="n">STEP 5</span><b>Publish &amp; check</b><span>Item IDs, mail-merge document, final AI review pass</span></div>
+      </div>
+
+      <div class="case-cols">
+        <div>
+          <h4>TEXT ITEMS — PROMPT SPECIFICATION</h4>
+          <ul class="rules">
+            <li>Generated by an AI agent from a prompt I designed: 30 multiple-choice items per unit — 20 basic, 10 thinking</li>
+            <li>Thinking items must use novel scenarios, not situations copied from the textbook — the model has to test transfer, not recall of the page</li>
+            <li>Answer distribution balanced across options, so correct answers never cluster on one letter</li>
+            <li>Every item tagged with one of five cognitive types: recall, prediction, comparison, analysis, reasoning</li>
+            <li>Decontextualised: no textbook character names, no &ldquo;according to the text&rdquo; phrasing — each item stands alone</li>
+            <li>Each item mapped to at least one stated learning objective</li>
+            <li>Structured spreadsheet output — question, answer, learning objective, cognitive type, options — ready for the publishing pipeline</li>
+          </ul>
+        </div>
+        <div>
+          <h4>AI-VS-HUMAN ROUTING</h4>
+          <ul class="rules">
+            <li>AI-generated image-based items performed poorly in practice</li>
+            <li>So image items are designed manually by four part-time contributors</li>
+            <li>I review and revise their concepts, then brief two illustrators</li>
+            <li>The judgement is the product decision: know where the model is unreliable, and route that work to humans instead of prompting harder</li>
+          </ul>
+        </div>
+        <div>
+          <h4>SYSTEMS I BUILT</h4>
+          <ul class="rules">
+            <li>Spreadsheet formulas generate item IDs encoding grade, subject, unit, cognitive type and sequence — a metadata taxonomy, not hand numbering</li>
+            <li>A mail-merge template publishes the bank as fixed-format Word documents</li>
+            <li>A final AI review pass over the finished document before release — AI checking the assembled output, humans owning the parts AI does badly</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4 class="qb-label">DESIGN DECISIONS IN THE PROMPT</h4>
+      <ul class="chips">
+        <li>Composition ratio</li><li>Novelty constraint</li><li>Distribution control</li>
+        <li>Taxonomy tagging</li><li>Decontextualisation</li><li>Objective alignment</li>
+        <li>Output contract</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">04</div>
       <div>
         <h2>Case studies</h2>
         <p>Three tools in detail: the problem, the form, the prompt rules, and how each was tested.</p>
@@ -447,7 +544,7 @@
 <section id="background">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-num">04</div>
+      <div class="sec-num">05</div>
       <div>
         <h2>Background</h2>
         <p>Technical training, AI product work in education, and regulated-industry experience before that.</p>
@@ -467,7 +564,7 @@
           <div>
             <h3>Research and Administrative Officer (e-Learning &amp; AI)</h3>
             <p class="org">HKU · Project Team (iClass)</p>
-            <p class="desc">Sole designer of the 34 AI tools above, delivered to the project lead and engineering team; functional design and iterative UX enhancement for iClass. Supervised 4 interns on question-bank and primary-school computer textbook content (including AI and CapCut), reviewing and editing their work; vendor and procurement coordination.</p>
+            <p class="desc">Designed the 34 AI tools above; functional design and iterative UX enhancement for iClass, supervising interns, vendor and procurement coordination.</p>
           </div>
         </li>
         <li>
@@ -501,7 +598,7 @@
           <ul class="chips">
             <li>Prompt engineering</li><li>LLM evaluation &amp; test-case design</li>
             <li>Guardrail / refusal testing</li><li>Structured-output validation</li>
-            <li>AI feature design</li><li>UX prototyping</li>
+            <li>AI feature design</li><li>Hybrid AI/human pipeline design</li><li>UX prototyping</li>
             <li>Python</li><li>Java</li><li>C</li><li>HTML5</li><li>SQLite</li><li>MATLAB</li>
           </ul>
         </div>
@@ -585,7 +682,7 @@
         }
       });
     }, {rootMargin: "-40% 0px -55% 0px"});
-    ["tools","system","cases","background","contact"].forEach(function(id){
+    ["tools","system","question-bank","cases","background","contact"].forEach(function(id){
       var s = document.getElementById(id);
       if(s) spy.observe(s);
     });
