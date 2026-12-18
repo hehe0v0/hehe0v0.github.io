@@ -148,6 +148,63 @@
   .qb-label{font-family:var(--mono);font-size:.78rem;letter-spacing:.05em;
     color:var(--accent-ink);margin:28px 0 12px;font-weight:600}
 
+  /* visual evidence diagrams */
+  .diagram{background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:28px;margin-bottom:18px}
+  .diagram-head{display:flex;justify-content:space-between;gap:14px;align-items:baseline;
+    flex-wrap:wrap;margin-bottom:22px}
+  .diagram-head h3{margin:0;font-size:1.08rem}
+  .fig-label{font-family:var(--mono);font-size:.74rem;color:var(--muted);letter-spacing:.04em}
+  .fig-cap{font-size:.86rem;color:var(--muted);font-style:italic;margin:18px 0 0}
+  .nodes{display:grid;grid-template-columns:repeat(5,1fr);gap:30px}
+  .node{position:relative;background:var(--surface-2);border:1px solid var(--line);
+    border-radius:13px;padding:18px 16px}
+  .node:not(:last-child)::after{content:"\2192";position:absolute;right:-25px;top:50%;
+    transform:translateY(-50%);color:var(--accent-ink);font-size:1.15rem;font-weight:700;z-index:1}
+  .node .glyph{font-family:var(--mono);font-size:1.25rem;color:var(--accent-ink);
+    display:block;line-height:1;margin-bottom:12px}
+  .node .n{font-family:var(--mono);font-size:.72rem;color:var(--muted);display:block;margin-bottom:5px}
+  .node b{display:block;font-size:.96rem;line-height:1.35;margin-bottom:5px}
+  .node span.d{font-size:.84rem;color:var(--muted);line-height:1.45;display:block}
+  .node.check{border-color:var(--accent);background:var(--accent-soft)}
+  .loop-bar{margin-top:20px;border:1px dashed var(--accent);border-radius:11px;
+    padding:12px 16px;text-align:center;font-family:var(--mono);font-size:.84rem;color:var(--accent-ink)}
+  .lane{display:grid;grid-template-columns:104px 1fr 1fr 1fr;gap:26px;align-items:stretch;margin-bottom:16px}
+  .lane-tag{border-radius:13px;display:flex;align-items:center;justify-content:center;text-align:center;
+    font-family:var(--mono);font-size:.8rem;font-weight:700;letter-spacing:.05em;padding:14px 8px;line-height:1.5}
+  .lane-tag.ai{background:var(--accent-soft);color:var(--accent-ink)}
+  .lane-tag.human{background:var(--amber-soft);color:var(--amber)}
+  .lane .node:not(:last-child)::after{right:-21px}
+  .merge{display:grid;grid-template-columns:104px 1fr 1fr 1fr;gap:26px;align-items:stretch}
+  .merge .node.wide{grid-column:2/4}
+  .merge-tag{background:var(--code-bg);color:var(--code-ink)}
+  .ba{display:grid;grid-template-columns:1fr 26px 1.05fr 26px 1.15fr;gap:6px;align-items:stretch}
+  .ba-arrow{display:flex;align-items:center;justify-content:center;color:var(--accent-ink);
+    font-size:1.25rem;font-weight:700}
+  .ba-panel{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--surface-2)}
+  .ba-panel.bad{background:var(--amber-soft);border-color:var(--amber)}
+  .ba-panel.good{background:var(--accent-soft);border-color:var(--accent)}
+  .ba-panel h4{font-family:var(--mono);font-size:.76rem;letter-spacing:.05em;margin:0 0 14px;font-weight:700}
+  .ba-panel.bad h4{color:var(--amber)}
+  .ba-panel.good h4{color:var(--accent-ink)}
+  .ba-panel p{margin:0;font-size:.92rem;color:var(--muted)}
+  .ba-panel p strong{color:var(--ink)}
+  .ba-panel ul{margin:0;padding-left:1.1em;font-size:.92rem;color:var(--muted)}
+  .ba-panel li{margin:6px 0}
+  .ba-panel li::marker{color:var(--accent)}
+  .bar{height:9px;border-radius:99px;background:color-mix(in srgb,var(--amber) 55%,transparent);margin:0 0 9px}
+  .bar.dim{background:color-mix(in srgb,var(--muted) 40%,transparent)}
+  .stamp{display:inline-block;font-family:var(--mono);font-size:.74rem;font-weight:700;
+    border:1.5px solid currentColor;border-radius:7px;padding:3px 9px;transform:rotate(-2deg);margin-top:6px}
+  .ba-panel.bad .stamp{color:var(--amber)}
+  .ba-panel.good .stamp{color:var(--accent-ink)}
+  .mini-rubric{display:grid;grid-template-columns:58px repeat(3,1fr);gap:5px;margin-bottom:14px}
+  .mini-rubric div{border-radius:6px;padding:7px 8px;font-family:var(--mono);font-size:.7rem;
+    background:var(--surface);border:1px solid var(--line);color:var(--muted);min-height:30px}
+  .mini-rubric div.hd{background:transparent;border:none;color:var(--accent-ink);font-weight:700;
+    min-height:0;padding:2px 8px}
+  .mini-rubric div.crit{color:var(--ink);font-weight:600}
+
   /* background */
   .bg-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:start}
   .timeline{list-style:none;margin:0;padding:0}
@@ -179,6 +236,14 @@
     .code-card{position:static}
     .flow{grid-template-columns:1fr}
     .flow-step + .flow-step{border-left:none;border-top:1px solid var(--line)}
+    .nodes,.lane,.merge,.ba{grid-template-columns:1fr;gap:30px}
+    .merge .node.wide{grid-column:auto}
+    .node:not(:last-child)::after,.lane .node:not(:last-child)::after{
+      content:"\2193";right:auto;left:50%;top:auto;bottom:-26px;transform:translateX(-50%)}
+    .lane-tag{padding:10px}
+    .ba{gap:8px}
+    .ba-arrow{transform:rotate(90deg);padding:2px 0}
+    .diagram{padding:22px 18px}
     .case-cols{grid-template-columns:1fr;gap:22px}
   }
   @media (max-width:640px){
@@ -303,12 +368,17 @@
       </div>
     </div>
 
-    <div class="flow reveal" aria-label="Design process">
-      <div class="flow-step"><span class="n">STEP 1</span><b>Guided form</b><span>Trilingual fields capture grade, topic and context up front</span></div>
-      <div class="flow-step"><span class="n">STEP 2</span><b>Prompt pair</b><span>System prompt sets role and guardrails; user prompt carries the brief</span></div>
-      <div class="flow-step"><span class="n">STEP 3</span><b>Calibrated generation</b><span>Grade knowledge base P1–University bounds level and scope</span></div>
-      <div class="flow-step"><span class="n">STEP 4</span><b>Structured output</b><span>JSON+HTML contract renders in-product, machine-checkable</span></div>
-      <div class="flow-step"><span class="n">STEP 5</span><b>Test &amp; iterate</b><span>Worked examples and failure cases drive prompt revisions</span></div>
+    <div class="diagram reveal" role="img" aria-label="Diagram of the five-step design system: guided form, prompt pair, calibrated generation, structured output, then test and iterate, with failure cases looping back to prompt revision.">
+      <div class="diagram-head"><h3>The 5-step design system</h3><span class="fig-label">FIG. 1 · APPLIED TO ALL 34 TOOLS</span></div>
+      <div class="nodes">
+        <div class="node"><span class="glyph">&#9776;</span><span class="n">STEP 1</span><b>Guided form</b><span class="d">Trilingual fields capture grade, topic and context up front</span></div>
+        <div class="node"><span class="glyph">&#10078;</span><span class="n">STEP 2</span><b>Prompt pair</b><span class="d">System prompt sets role and guardrails; user prompt carries the brief</span></div>
+        <div class="node"><span class="glyph">&#9673;</span><span class="n">STEP 3</span><b>Calibrated generation</b><span class="d">Grade knowledge base P1–University bounds level and scope</span></div>
+        <div class="node"><span class="glyph">{ }</span><span class="n">STEP 4</span><b>Structured output</b><span class="d">JSON+HTML contract renders in-product, machine-checkable</span></div>
+        <div class="node check"><span class="glyph">&#10003;</span><span class="n">STEP 5</span><b>Test &amp; iterate</b><span class="d">Worked examples and failure cases drive prompt revisions</span></div>
+      </div>
+      <div class="loop-bar">&#8635;&ensp;failure case &rarr; revise prompt &rarr; re-test&ensp;&#8635;</div>
+      <p class="fig-cap">Sanitised, redrawn illustration of the specification pattern — no employer material shown.</p>
     </div>
 
     <div class="sys-grid">
@@ -360,6 +430,44 @@
         <p class="code-note">If the model drifts into free text, the contract check fails — that failure is a test case, and the prompt is revised until it passes.</p>
       </aside>
     </div>
+
+    <div class="diagram reveal" style="margin-top:18px" role="img" aria-label="Before and after diagram for the Rubric Maker guardrail: before, the rubric copied the grade-level definition verbatim and failed; the guardrail states the grade definition guides difficulty but is never copied, and every criterion is described at every score level; after, a criteria-based rubric with level descriptions passes.">
+      <div class="diagram-head"><h3>Guardrail in practice — Rubric Maker</h3><span class="fig-label">FIG. 2 · BEFORE / AFTER</span></div>
+      <div class="ba">
+        <div class="ba-panel bad">
+          <h4>BEFORE — FAILURE MODE</h4>
+          <div class="bar" style="width:92%"></div>
+          <div class="bar" style="width:78%"></div>
+          <div class="bar dim" style="width:85%"></div>
+          <div class="bar dim" style="width:64%"></div>
+          <p>The rubric <strong>copied the grade-level definition verbatim</strong> instead of describing the assignment's criteria — generic text a student cannot act on.</p>
+          <span class="stamp">TEST: FAIL</span>
+        </div>
+        <div class="ba-arrow" aria-hidden="true">&rarr;</div>
+        <div class="ba-panel">
+          <h4>GUARDRAIL ADDED</h4>
+          <ul>
+            <li>The grade definition <strong>guides difficulty only — it is never copied</strong> into the rubric</li>
+            <li>At least 3 criteria, covering the teacher's stated standards</li>
+            <li>Every criterion described at <strong>every score level</strong>, descending</li>
+            <li>Output checked against the criteria before it passes</li>
+          </ul>
+        </div>
+        <div class="ba-arrow" aria-hidden="true">&rarr;</div>
+        <div class="ba-panel good">
+          <h4>AFTER — COMPLIANT OUTPUT</h4>
+          <div class="mini-rubric" aria-hidden="true">
+            <div class="hd"></div><div class="hd">LEVEL 3</div><div class="hd">LEVEL 2</div><div class="hd">LEVEL 1</div>
+            <div class="crit">Criterion A</div><div>described</div><div>described</div><div>described</div>
+            <div class="crit">Criterion B</div><div>described</div><div>described</div><div>described</div>
+            <div class="crit">Criterion C</div><div>described</div><div>described</div><div>described</div>
+          </div>
+          <p>A <strong>criteria-based rubric</strong> with a level description in every cell — checkable against the set criteria.</p>
+          <span class="stamp">TEST: PASS</span>
+        </div>
+      </div>
+      <p class="fig-cap">Sanitised, redrawn illustration of a documented failure mode and its guardrail — schematic only, not a verbatim model output or employer material.</p>
+    </div>
   </div>
 </section>
 
@@ -389,12 +497,26 @@
         <p><strong>Text-item drafting throughput rose from about one 30-item set per day, written manually, to 12 sets a day — a full grade level.</strong> <span>That is drafting throughput, not end-to-end production: image items, illustration and review remain human-paced, by design.</span></p>
       </div>
 
-      <div class="flow qb-flow" aria-label="Question-bank pipeline">
-        <div class="flow-step"><span class="n">STEP 1</span><b>Prompt specification</b><span>Composition, tags and constraints set before any generation</span></div>
-        <div class="flow-step"><span class="n">STEP 2</span><b>AI drafts text items</b><span>30 per unit, into a structured spreadsheet</span></div>
-        <div class="flow-step"><span class="n">STEP 3</span><b>Humans design image items</b><span>The work AI output proved unreliable at</span></div>
-        <div class="flow-step"><span class="n">STEP 4</span><b>Review &amp; illustrate</b><span>I revise concepts and brief two illustrators</span></div>
-        <div class="flow-step"><span class="n">STEP 5</span><b>Publish &amp; check</b><span>Item IDs, mail-merge document, final AI review pass</span></div>
+      <div class="diagram reveal" style="margin-bottom:28px" role="img" aria-label="Swimlane diagram of the hybrid question-bank pipeline. AI lane: prompt specification, then 30 text items drafted per unit into a structured spreadsheet. Human lane: image items designed manually, concepts reviewed and revised, two illustrators briefed. Both lanes merge into item IDs and a mail-merge document, then a final AI review pass.">
+        <div class="diagram-head"><h3>Hybrid pipeline — who does what</h3><span class="fig-label">FIG. 3 · AI / HUMAN ROUTING</span></div>
+        <div class="lane">
+          <div class="lane-tag ai">AI<br>LANE</div>
+          <div class="node"><span class="n">SPECIFY</span><b>Prompt specification</b><span class="d">Composition, tags and constraints set before any generation</span></div>
+          <div class="node"><span class="n">GENERATE</span><b>Drafts text items</b><span class="d">30 per unit — 20 basic, 10 thinking — answers balanced, tagged, objective-mapped</span></div>
+          <div class="node"><span class="n">OUTPUT</span><b>Structured spreadsheet</b><span class="d">Question, answer, objective, cognitive type, options</span></div>
+        </div>
+        <div class="lane">
+          <div class="lane-tag human">HUMAN<br>LANE</div>
+          <div class="node"><span class="n">DESIGN</span><b>Image items by hand</b><span class="d">The work AI output proved unreliable at — designed by 4 part-time contributors</span></div>
+          <div class="node"><span class="n">REVIEW</span><b>I revise concepts</b><span class="d">Quality gate before anything is drawn</span></div>
+          <div class="node"><span class="n">ILLUSTRATE</span><b>Brief 2 illustrators</b><span class="d">Finished artwork for approved concepts</span></div>
+        </div>
+        <div class="merge">
+          <div class="lane-tag merge-tag">MERGE<br>&amp; PUBLISH</div>
+          <div class="node wide"><span class="n">SYSTEMS I BUILT</span><b>Item IDs + mail-merge document</b><span class="d">Spreadsheet formulas encode grade, subject, unit, cognitive type and sequence; the template publishes a fixed-format Word document</span></div>
+          <div class="node check"><span class="n">FINAL CHECK</span><b>AI review pass</b><span class="d">AI checks the assembled document before release</span></div>
+        </div>
+        <p class="fig-cap">Sanitised, redrawn illustration of the production pipeline — no textbook or question content shown.</p>
       </div>
 
       <div class="case-cols">
